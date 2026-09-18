@@ -72,4 +72,9 @@ class User extends Authenticatable // implements MustVerifyEmail
     {
         return $this->role === UserRole::Customer;
     }
+
+    public function barber(): HasOne
+    {
+        return $this->hasOne(Barber::class);
+    }
 }
