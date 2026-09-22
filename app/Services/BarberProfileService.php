@@ -2,19 +2,11 @@
 
 namespace App\Services;
 
-class BarberService
+use App\Models\Barber;
+use App\Models\User;
+
+class BarberProfileService
 {
-    /**
-     * Create a new class instance.
-     */
-    public function __construct()
-    {
-        /**
-     * Create an empty barber profile for a user who has just become a barber.
-     * Relies on the unique constraint on barbers.user_id to prevent duplicates —
-     * callers should let a QueryException surface as a 422 rather than
-     * pre-checking existence themselves.
-     */
     public function createEmptyProfile(User $user): Barber
     {
         return $user->barber()->create([
@@ -25,6 +17,5 @@ class BarberService
             'walk_ins_enabled' => false,
             'home_visits_enabled' => false,
         ]);
-    }
     }
 }

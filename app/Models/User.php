@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\UserRole;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -63,6 +64,11 @@ class User extends Authenticatable // implements MustVerifyEmail
             ->implode('');
     }
 
+    public function barber(): HasOne
+    {
+        return $this->hasOne(Barber::class);
+    }
+
     public function isBarber(): bool
     {
         return $this->role === UserRole::Barber;
@@ -71,10 +77,5 @@ class User extends Authenticatable // implements MustVerifyEmail
     public function isCustomer(): bool
     {
         return $this->role === UserRole::Customer;
-    }
-
-    public function barber(): HasOne
-    {
-        return $this->hasOne(Barber::class);
     }
 }
