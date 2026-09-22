@@ -18,7 +18,7 @@ class ServiceResource extends JsonResource
         return [
             'id' => $this->id,
             'barber_id' => $this->barber_id,
-            'name' => $this->whenLoaded('barber', fn () => $this->barber->name),
+            'name' => $this->name,
             'description' => $this->description,
             'duration_minutes' => $this->duration_minutes,
             'price' => $this->price,

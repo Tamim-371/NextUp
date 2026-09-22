@@ -10,17 +10,25 @@ use Illuminate\Validation\ValidationException;
 
 class AuthService
 {
+    public function __construct(private readonly BarberProfileService $barbers) {}
+
     public function register(array $data): User
     {
         $phone = $data['phone'] ?? null;
 
-        return User::create([
+        $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'phone' => $phone === '' ? null : $phone,
             'password' => $data['password'],
             'role' => UserRole::from($data['role']),
         ]);
+
+        if ($user->isBarber()) {
+            $this->barbers->createEmptyProfile($user);
+        }
+
+        return $user;
     }
 
     public function attemptLogin(array $credentials): ?User
