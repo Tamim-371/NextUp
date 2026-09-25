@@ -40,4 +40,19 @@ class Barber extends Model
     {
         return $this->hasMany(Service::class);
     }
+
+    public function workingHours(): HasMany
+{
+    return $this->hasMany(WorkingHour::class);
+}
+
+public function scheduleBreaks(): HasMany
+{
+    return $this->hasMany(ScheduleBreak::class);
+}
+
+public function blockedTimes(): HasMany
+{
+    return $this->hasMany(BlockedTime::class);
+}
 }
