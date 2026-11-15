@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -42,17 +42,17 @@ class Barber extends Model
     }
 
     public function workingHours(): HasMany
-{
-    return $this->hasMany(WorkingHour::class);
-}
+    {
+        return $this->hasMany(WorkingHour::class);
+    }
 
-public function scheduleBreaks(): HasMany
-{
-    return $this->hasMany(ScheduleBreak::class);
-}
+    public function scheduleBreaks(): HasMany
+    {
+        return $this->hasMany(ScheduleBreak::class);
+    }
 
-public function blockedTimes(): HasMany
-{
-    return $this->hasMany(BlockedTime::class);
-}
+    public function blockedTimes(): HasMany
+    {
+        return $this->hasMany(BlockedTime::class);
+    }
 }
